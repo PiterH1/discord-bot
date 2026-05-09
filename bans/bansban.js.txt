@@ -1,0 +1,31 @@
+const { PermissionFlagsBits } = require('discord.js');
+
+module.exports = {
+    name: 'ban',
+
+    async execute(message, args) {
+
+        if (!message.member.permissions.has(PermissionFlagsBits.Administrator)) {
+            return message.reply('❌ Nie masz permisji administratora.');
+        }
+
+        const member = message.mentions.members.first();
+
+        if (!member) {
+            return message.reply('❌ Oznacz osobę do zbanowania.');
+        }
+
+        const reason = args.slice(1).join(' ') || 'Brak powodu';
+
+        try {
+            await member.ban({ reason });
+
+            message.channel.send(
+                `🔨 ${member.user.tag} został zbanowany.\n📄 Powód: ${reason}`
+            );
+
+        } catch (error) {
+            message.reply('❌ Nie mogę zbanować tej osoby.');
+        }
+    }
+};

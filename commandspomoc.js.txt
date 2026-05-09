@@ -1,0 +1,12 @@
+module.exports = {
+    name: 'pomoc',
+
+    execute(message) {
+        message.reply(`
+📜 Komendy:
+!ping
+!hello
+!pomoc
+        `);
+    }
+};
